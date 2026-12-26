@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f8f5">
+<meta name="description" content="A friendly daily care companion for first-time dog owners.">
+<title>PawPal — Your dog care companion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true">🐾</span><span>Paw<span>Pal</span></span></div><span class="save-status" id="save-status" aria-live="polite"></span></header>
+<main>
+<section id="profile" class="screen" aria-labelledby="profile-title">
+<div class="intro"><div class="dog-icon" aria-hidden="true">🐶</div><div><h1 id="profile-title">Meet your new best friend.</h1><p id="profile-intro">Tell us a little about your dog to make a care checklist.</p></div></div>
+<form id="dog-form" class="panel" autocomplete="off">
+<h2>My dog</h2>
+<div class="field"><label for="dog-name">Name</label><input id="dog-name" name="name" required maxlength="50" placeholder="e.g. Bruno"></div>
+<div class="field"><label for="breed">Breed</label><input id="breed" name="breed" required maxlength="70" placeholder="e.g. Labrador or mixed breed"></div>
+<div class="fields-two">
+<div class="field"><label for="age">Age <span>(months)</span></label><input id="age" name="age" type="number" inputmode="decimal" required min="0" max="360" step="0.1" placeholder="e.g. 6"></div>
+<div class="field"><label for="weight">Weight <span>(kg)</span></label><input id="weight" name="weight" type="number" inputmode="decimal" required min="0.1" max="200" step="0.1" placeholder="e.g. 8"></div>
+</div>
+<div class="form-divider"></div>
+<h3>Care history</h3>
+<p class="hint">Leave a date blank if you don't know it.</p>
+<div class="field"><label for="vaccine">Last vaccination date</label><input id="vaccine" name="vaccine" type="date"></div>
+<div class="field"><label for="deworming">Last deworming date</label><input id="deworming" name="deworming" type="date"></div>
+<div class="notice"><span aria-hidden="true">ℹ</span><p>Confirm schedules with your vet.</p></div>
+<button class="primary" type="submit" id="save-dog">Save &amp; make my checklist</button>
+<p class="small-note" id="storage-note">Your details and care tasks are saved on this device.</p>
+</form>
+</section>
+<section id="today" class="screen" aria-labelledby="today-title" hidden>
+<div class="intro"><div class="dog-icon" aria-hidden="true">🐕</div><div><p class="eyebrow" id="today-date"></p><h1 id="today-title">Today</h1><p id="today-subtitle"></p></div></div>
+<div class="progress panel"><div class="progress-top"><div><h2>Care checklist</h2><p id="progress-text"></p></div><strong id="progress-percent">0%</strong></div><div class="track" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div><p class="hint" id="draft-status"></p><button type="button" class="secondary enable" id="ai-draft" hidden>Draft with built-in AI</button></div>
+<div class="notice"><span aria-hidden="true">ℹ</span><p>Confirm schedules with your vet. Vaccine and deworming reminders are for reviewing dates with your vet, not instructions to administer them.</p></div>
+<div id="task-list" aria-live="polite"></div>
+</section>
+<section id="ask" class="screen" aria-labelledby="ask-title" hidden>
+<div class="intro"><div class="dog-icon ask-icon" aria-hidden="true">🐾</div><div><h1 id="ask-title">Ask PawPal</h1><p>Simple answers for everyday dog care.</p></div></div>
+<div class="notice safety"><span aria-hidden="true">!</span><p>For illness, injury, or an emergency, contact a veterinarian. PawPal does not diagnose or prescribe.</p></div>
+<div class="panel ask-panel">
+<div class="ai-status" id="ai-status" aria-live="polite">Checking built-in AI availability…</div>
+<button type="button" class="secondary enable" id="enable-ai" hidden>Enable built-in AI</button>
+<div class="questions" aria-label="Example questions">
+<button type="button" data-q="How should I feed my dog?">Feeding</button><button type="button" data-q="How can I exercise my dog safely?">Exercise</button><button type="button" data-q="How do I groom my dog?">Grooming</button><button type="button" data-q="How do I start basic training?">Training</button>
+</div>
+<form id="ask-form">
+<label for="question">What's on your mind?</label>
+<textarea id="question" required maxlength="500" rows="3" placeholder="e.g. How can I help my puppy settle in?"></textarea>
+<button class="primary" id="ask-send" type="submit">Ask PawPal</button>
+</form>
+</div>
+<div id="answer" class="panel answer" hidden role="status" aria-live="polite"><div class="answer-head"><span aria-hidden="true">🐾</span><h2>PawPal says</h2></div><p id="answer-text"></p><p id="answer-source" class="hint"></p></div>
+<div class="notice"><span aria-hidden="true">ℹ</span><p>Confirm schedules with your vet.</p></div>
+</section>
+</main>
+<nav class="tabbar" aria-label="PawPal screens">
+<button type="button" data-screen="profile" class="tab active" aria-current="page"><span aria-hidden="true">🐶</span><span>My dog</span></button>
+<button type="button" data-screen="today" class="tab" disabled><span aria-hidden="true">✓</span><span>Today</span></button>
+<button type="button" data-screen="ask" class="tab" disabled><span aria-hidden="true">💬</span><span>Ask PawPal</span></button>
+</nav>
+</div>
+<script src="app.js" defer></script>
+</body>
+</html>
