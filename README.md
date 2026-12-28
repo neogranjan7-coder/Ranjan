@@ -1,4 +1,4 @@
-# PawPal
+# SRI PetSeva
 
 A mobile-first care companion for first-time dog owners.
 
@@ -18,4 +18,4 @@ https://pawpal-care-7t3qe.contenttoucan128.chatgpt.site
 
 Publish the root of the repository's main branch in Settings > Pages. No build step or API keys required.
 
-Confirm schedules with your vet. PawPal is not intended to diagnose or prescribe treatment.
+Confirm schedules with your vet. SRI PetSeva is not intended to diagnose or prescribe treatment.
