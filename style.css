@@ -7,11 +7,14 @@ button:disabled{cursor:not-allowed;opacity:.45}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e8a74e;outline-offset:3px}
 [hidden]{display:none!important}
 .app-shell{max-width:640px;margin:auto;min-height:100dvh;display:flex;flex-direction:column}
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3;background:var(--bg)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3;background:var(--bg)}
 .brand{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:850;letter-spacing:-.06em;line-height:1;color:var(--ink)}
 .brand>span:last-child>span{color:var(--green)}
 .brand-mark{display:grid;place-items:center;width:38px;height:38px;background:var(--mint);border-radius:14px;font-size:1.2rem}
-.save-status{font-size:.8rem;color:var(--sub);text-align:right;max-width:48%}
+.header-left{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+.sri-logo{display:block;width:clamp(114px,40vw,184px);height:auto;aspect-ratio:2.15/1;object-fit:cover;object-position:center;border-radius:9px;flex-shrink:0}
+.save-status{font-size:.8rem;color:var(--sub);text-align:left;max-width:100%}
+.save-status:empty{display:none}
 main{flex:1;padding:28px 18px 112px}
 .screen{animation:appear .2s ease-out}
 @keyframes appear{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -86,3 +89,5 @@ textarea{resize:vertical}
 .answer .hint{margin-top:13px}
 @media(min-width:650px){main{padding:36px 30px 115px}.topbar{padding:21px 30px}.tabbar{border-radius:21px 21px 0 0}.panel{padding:26px}.progress{padding:21px 25px}}
 @media(max-width:360px){main{padding:20px 12px 110px}.panel{padding:17px}.dog-icon{width:57px;height:57px;font-size:2rem}.intro{gap:10px}.fields-two{gap:9px}.task{padding:12px;gap:10px}.task-date-row input{width:100%}}
+
+@media(max-width:360px){.topbar{padding:10px 13px;gap:10px}.brand{font-size:1.33rem;gap:7px}.brand-mark{width:34px;height:34px}.sri-logo{width:clamp(114px,38vw,140px)}}
